@@ -4,19 +4,10 @@ import {Code2,Briefcase,Mail,Download,Search,X,ArrowUpRight,MapPin,Award,Copy,Ch
 const EMAIL='aarushjain890@gmail.com'
 type Repo={name:string,lang:string,desc:string,cat:string,url:string,live?:string,stars?:number}
 const repos:Repo[]=[
-{name:'WearID',lang:'TypeScript',cat:'AI & Web',desc:'Clothing identity and fitting platform — Next.js 14, Firebase phone auth, Supabase OTP, PWA, AES-256-GCM encryption for body measurements, 28-brand catalogue.',url:'https://github.com/Aarush1137/WearID',live:'https://wear-id.vercel.app'},
-{name:'Scale100x',lang:'TypeScript',cat:'AI & Web',desc:'Franchise platform prototype — React 19, sales CRM, ROI engine, onboarding wizard, GitHub Actions to GitHub Pages.',url:'https://github.com/Aarush1137/Scale100x',live:'https://aarush1137.github.io/Scale100x/'},
-{name:'VantaRead',lang:'Kotlin',cat:'Android',desc:'Kotlin Android project.',url:'https://github.com/Aarush1137/VantaRead',stars:1},
+{name:'WearID',lang:'TypeScript',cat:'Web',desc:'Clothing identity and fitting platform — Next.js 14, Firebase phone auth, Supabase OTP, PWA, AES-256-GCM encryption for body measurements, 28-brand catalogue.',url:'https://github.com/Aarush1137/WearID',live:'https://wear-id.vercel.app'},
+{name:'Scale100x',lang:'TypeScript',cat:'Web',desc:'Franchise platform prototype — React 19, sales CRM, ROI engine, onboarding wizard, GitHub Actions to GitHub Pages.',url:'https://github.com/Aarush1137/Scale100x',live:'https://aarush1137.github.io/Scale100x/'},
 {name:'News_App',lang:'Kotlin',cat:'Android',desc:'Android application for keeping up with the latest headlines — Kotlin, Jetpack Compose, live API feeds.',url:'https://github.com/Aarush1137/News_App'},
-{name:'WordleApp',lang:'Kotlin',cat:'Android',desc:'Four-letter word guessing game in Kotlin with feedback and score tracking.',url:'https://github.com/Aarush1137/WordleApp',stars:1},
-{name:'QuizApp_AJ',lang:'Kotlin',cat:'Android',desc:'Quiz app in Kotlin with customisable categories and real-time scoring.',url:'https://github.com/Aarush1137/QuizApp_AJ',stars:1},
-{name:'presspulse',lang:'JavaScript',cat:'AI & Web',desc:'MERN citizen-journalism platform with JWT authentication, role-based access and WebSocket live notifications.',url:'https://github.com/Aarush1137/presspulse'},
-{name:'Dino-Game-AI',lang:'JavaScript',cat:'AI & Web',desc:'Chrome dino game with NEAT neuroevolution AI added.',url:'https://github.com/Aarush1137/Dino-Game-AI',live:'https://dino-game-ai.vercel.app/'},
-{name:'DeFooocus',lang:'Python',cat:'AI & Web',desc:'Always focus on prompting and generating.',url:'https://github.com/Aarush1137/DeFooocus',stars:1},
-{name:'ABInBev_LSTMmodel',lang:'Python',cat:'Core CS',desc:'LSTM model in Python.',url:'https://github.com/Aarush1137/ABInBev_LSTMmodel'},
-{name:'java-practice',lang:'Java',cat:'Core CS',desc:'Java practice.',url:'https://github.com/Aarush1137/java-practice'},
-{name:'sql-practice',lang:'SQL',cat:'Core CS',desc:'SQL practice.',url:'https://github.com/Aarush1137/sql-practice'},
-{name:'dsa-preparation',lang:'DSA',cat:'Core CS',desc:'Data structures and algorithms preparation.',url:'https://github.com/Aarush1137/dsa-preparation'},
+{name:'PressPulse',lang:'JavaScript',cat:'Web',desc:'MERN citizen-journalism platform with JWT authentication, role-based access and WebSocket live notifications.',url:'https://github.com/Aarush1137/presspulse'},
 ]
 const featured=[
 {title:'LoopForge',tag:'AI workflow compiler · Founder & Builder',desc:'Turns a natural-language goal into a structured, iterative workflow through a 7-stage pipeline: understand, decompose, design, verify, critique, iterate, finalise. Gemini 2.5 Pro and GPT-4o with provider auto-detection, demo-mode fallback, usage limits, Vitest + Playwright tests. Built and deployed with Vercel, Firebase and Razorpay payments.',stack:['Next.js','TypeScript','Gemini 2.5 Pro','GPT-4o','Firebase','Razorpay','Vercel AI SDK','Vitest','Playwright'],live:'https://loopforge-app.vercel.app',repo:''},
@@ -89,8 +80,8 @@ return <div className={`app theme-${theme}`}><div className="mesh"/><div classNa
 <div>{f.stack.map(s=><span key={s} className="pill mono">{s}</span>)}</div>
 <p className="acc" style={{marginTop:14}}>Open case study →</p></article>)}
 </div>
-<h3 className="serif" style={{fontSize:32,marginTop:44}}>GitHub archive</h3>
-<div style={{marginBottom:14}}>{['All','AI & Web','Android','Core CS'].map(c=><button key={c} onClick={()=>setFilter(c)} className="pill" aria-pressed={filter===c}>{c}</button>)}</div>
+<h3 className="serif" style={{fontSize:32,marginTop:44}}>Selected projects</h3>
+<div style={{marginBottom:14}}>{['All','Web','Android'].map(c=><button key={c} onClick={()=>setFilter(c)} className="pill" aria-pressed={filter===c}>{c}</button>)}</div>
 <div className="grid">
 {shown.map(r=><article key={r.name} className="card"><p className="mono mut">{r.lang} · {r.cat}{r.stars?` · ★ ${r.stars}`:''}</p><h4 style={{margin:'6px 0'}}>{r.name}</h4><p className="mut" style={{fontSize:14,lineHeight:1.55}}>{r.desc}</p>
 <a className="acc" href={r.url} target="_blank" rel="noreferrer">Repo ↗</a>{r.live&&<> · <a className="acc" href={r.live} target="_blank" rel="noreferrer">Live ↗</a></>}</article>)}

@@ -6,6 +6,7 @@ import {Code2,Briefcase,Mail,Download,Search,X,ArrowUpRight,MapPin,Award,Copy,Ch
 const EMAIL='aarushjain890@gmail.com'
 type Repo={name:string,lang:string,desc:string,cat:string,url:string,live?:string,stars?:number}
 const repos:Repo[]=[
+{name:'UnSmoke',lang:'Kotlin',cat:'Android',desc:'Quit-smoking companion — Jetpack Compose, Wear OS, MVVM, Hilt, Room, Firebase, Gemini CBT coach, GitHub Actions releases v3.2.1.',url:'https://github.com/Aarush1137/UnSmoke'},
 {name:'WearID',lang:'TypeScript',cat:'Web',desc:'Clothing identity and fitting platform — Next.js 14, Firebase phone auth, Supabase OTP, PWA, AES-256-GCM encryption for body measurements, 28-brand catalogue.',url:'https://github.com/Aarush1137/WearID',live:'https://wear-id.vercel.app'},
 {name:'Scale100x',lang:'TypeScript',cat:'Web',desc:'Franchise platform prototype — React 19, sales CRM, ROI engine, onboarding wizard, GitHub Actions to GitHub Pages.',url:'https://github.com/Aarush1137/Scale100x',live:'https://aarush1137.github.io/Scale100x/'},
 {name:'News_App',lang:'Kotlin',cat:'Android',desc:'Android application for keeping up with the latest headlines — Kotlin, Jetpack Compose, live API feeds.',url:'https://github.com/Aarush1137/News_App'},

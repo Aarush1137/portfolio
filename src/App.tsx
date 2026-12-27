@@ -44,7 +44,7 @@ const ref=useRef<HTMLDivElement>(null); const mapRef=useRef<L.Map|null>(null); c
 useEffect(()=>{
  if(!ref.current||mapRef.current) return
  const map=L.map(ref.current,{scrollWheelZoom:false}).setView([17.5,77.5],5); mapRef.current=map
- L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap &copy; CARTO',maxZoom:19}).addTo(map)
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; OpenStreetMap contributors',maxZoom:19}).addTo(map)
  const pts=journey.filter(j=>j.lat!==null).map(j=>[j.lat,j.lng] as [number,number])
  L.polyline(pts,{color:'#e8b07d',weight:2,dashArray:'6 6'}).addTo(map)
  journey.forEach((j,i)=>{ if(j.lat===null) return

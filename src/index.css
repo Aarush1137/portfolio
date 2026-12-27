@@ -177,3 +177,5 @@ h2.section.inview{background-size:100% 100%}
 .leafmap{height:420px;z-index:0;border:2px solid var(--line);border-radius:16px;overflow:hidden}
 .jmarker span{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#e8b07d;color:#111;border:2px solid #111;font-weight:900;box-shadow:2px 2px 0 #111}
 .theme-light .leaflet-tile{filter:none}
+
+.theme-dark .leaflet-tile{filter:invert(90%) hue-rotate(180deg) brightness(.9) contrast(.9)}

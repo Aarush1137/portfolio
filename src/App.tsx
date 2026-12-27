@@ -1,4 +1,6 @@
-import {useEffect,useMemo,useState} from 'react'
+import {useEffect,useMemo,useRef,useState} from 'react'
+import L from 'leaflet'
+import 'leaflet/dist/leaflet.css'
 import {Code2,Briefcase,Mail,Download,Search,X,ArrowUpRight,MapPin,Award,Copy,Check,Command,Sun,Moon} from 'lucide-react'
 
 const EMAIL='aarushjain890@gmail.com'
@@ -36,26 +38,27 @@ const journey=[
 {city:'Mysuru',desc:'Infosys training · Dec 2025–May 2026',lat:12.2958,lng:76.6394},
 {city:'Pune',desc:'Infosys DC · Capital Group project · May 2026–now',lat:18.5204,lng:73.8567},
 ] as const
-// Project lat/lng into the map viewBox (India window)
-const proj=(lat:number,lng:number)=>({x:((lng-68)/(98-68))*560+20,y:((37-lat)/(37-6))*360+20})
 function JourneyMap(){
 const [active,setActive]=useState<number>(4)
-const pts=journey.filter(j=>j.lat!==null).map(j=>proj(j.lat as number,j.lng as number))
-const a=journey[active]; const ap=a.lat!==null?proj(a.lat,a.lng as number):null
-const view=ap?`translate(${300-ap.x*1.9} ${200-ap.y*1.9}) scale(1.9)`:'translate(0 0) scale(1)'
+const ref=useRef<HTMLDivElement>(null); const mapRef=useRef<L.Map|null>(null); const markers=useRef<L.Marker[]>([])
+useEffect(()=>{
+ if(!ref.current||mapRef.current) return
+ const map=L.map(ref.current,{scrollWheelZoom:false}).setView([17.5,77.5],5); mapRef.current=map
+ L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png',{attribution:'&copy; OpenStreetMap &copy; CARTO',maxZoom:19}).addTo(map)
+ const pts=journey.filter(j=>j.lat!==null).map(j=>[j.lat,j.lng] as [number,number])
+ L.polyline(pts,{color:'#e8b07d',weight:2,dashArray:'6 6'}).addTo(map)
+ journey.forEach((j,i)=>{ if(j.lat===null) return
+  const icon=L.divIcon({className:'jmarker',html:`<span>${i+1}</span>`,iconSize:[30,30],iconAnchor:[15,15]})
+  const m=L.marker([j.lat,j.lng],{icon}).addTo(map).bindPopup(`<strong>${j.city}</strong><br/>${j.desc}`)
+  m.on('click',()=>setActive(i)); markers.current[i]=m })
+ return ()=>{map.remove();mapRef.current=null}
+},[])
+useEffect(()=>{ const j=journey[active]; const map=mapRef.current; if(!map) return
+ if(j.lat!==null){ map.flyTo([j.lat,j.lng],10,{duration:1.2}); markers.current[active]?.openPopup() }
+ else map.flyTo([17.5,77.5],5,{duration:1.2})
+},[active])
 return <div className="journeymap">
-<div className="mapbox" role="img" aria-label={`Map of journey stops, currently showing ${a.city}`}>
-<svg viewBox="0 0 600 400" className="mapsvg">
-<g className="mapworld" style={{transform:view}}>
-{Array.from({length:13},(_,i)=><line key={'v'+i} x1={20+i*46.6} y1="10" x2={20+i*46.6} y2="390" className="grat"/>)}
-{Array.from({length:9},(_,i)=><line key={'h'+i} x1="10" y1={20+i*45} x2="590" y2={20+i*45} className="grat"/>)}
-<polyline points={pts.map(q=>`${q.x},${q.y}`).join(' ')} className="route"/>
-{journey.map((j,i)=>j.lat===null?null:(()=>{const q=proj(j.lat,j.lng as number);return <g key={j.city} className={`pin${i===active?' pin-on':''}`} onClick={()=>setActive(i)} style={{cursor:'pointer'}}>
-<circle cx={q.x} cy={q.y} r={i===active?13:10}/><text x={q.x} y={q.y+4}>{i+1}</text>
-<text x={q.x+16} y={q.y+4} className="pinlabel">{j.city}</text></g>})())}
-</g></svg>
-<div className="mappop"><strong>{a.city}</strong><span>{a.desc}</span></div>
-</div>
+<div ref={ref} className="mapbox leafmap" aria-label="Interactive street map of journey stops"/>
 <div className="journey">
 {journey.map((j,i)=><button key={j.city} type="button" onClick={()=>setActive(i)} aria-pressed={i===active} className={`jstop${i===active?' jstop-on':''}`}>
 <span className="jpin">{i+1}</span><span><h3>{j.city}</h3><p className="mut">{j.desc}</p></span></button>)}

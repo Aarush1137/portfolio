@@ -19,7 +19,7 @@ const timeline=[
 {when:'Dec 2025 — May 2026',title:'System Engineer Trainee · Infosys, Mysuru',points:['Enterprise training in Mysuru — PySpark ETL pipelines on Hadoop (HDFS, YARN, Hive), RDD and DataFrame processing, Big Data foundations.']},
 {when:'Oct 2023 — Aug 2024',title:'Software Engineer Intern · Techbins Solutions',points:['Redesigned a third-party API data pipeline: data processing time −25%.','Caching + network refactor across 5 Android apps: API latency −30%, app performance +20%.']},
 {when:'Aug — Nov 2023',title:'Android & MERN Developer Intern · Smart Internz / Ethnus',points:['Real-time Android news app (Kotlin, Jetpack Compose): responsiveness +40%.','PressPulse MERN platform: JWT auth, role-based access, WebSocket notifications.']},
-{when:'Graduated June 2025',title:'B.Tech CSE (Cyber Physical Systems) · VIT Chennai',points:['CGPA 8.56 / 10. Class XII, Rashtriya Vidya Mandir (2021) · Class X Delhi Public School, Indore (2018).']},
+{when:'Graduated June 2025',title:'B.Tech CSE (Cyber Physical Systems) · VIT Chennai',points:['CGPA 8.56 / 10. Class XII, Rashtriya Vidya Mandir, Indore (2021) · Class X, Delhi Public School, Indore (2018).']},
 {when:'Certifications',title:'Claude Certified Developer — Foundations (Anthropic, Nov 2026)',points:['GitHub Copilot Masterclass (Udemy, Nov 2026) · Big Data and Hadoop + PySpark and Spark (Infosys Lex Springboard, 2025) · Android Application Development (2023) · MERN Full Stack (Ethnus, 2023) · Network Defence (Cisco, 2023).']},
 ]
 const skills:[string,string[]][]=[
@@ -28,6 +28,39 @@ const skills:[string,string[]][]=[
 ['AI & LLM Engineering',['Claude API','Gemini API','OpenAI API','Vercel AI SDK','Prompt & workflow design','AI coding agents','GitHub Copilot']],
 ['Cloud, Infra & Tooling',['Firebase','Vercel','GitHub Actions CI/CD','Razorpay','ServiceNow','Microsoft Graph API','Power Automate','MySQL · MongoDB','Linux · Git','Vitest · Playwright']],
 ]
+
+const journey=[
+{city:'Indore',desc:'DPS Indore · Class X, 2018 · Rashtriya Vidya Mandir, Indore · Class XII, 2021',lat:22.7196,lng:75.8577},
+{city:'Chennai',desc:'VIT Chennai · B.Tech CSE, 2021–2025',lat:13.0827,lng:80.2707},
+{city:'Remote',desc:'Techbins internship · 2023–2024',lat:null,lng:null},
+{city:'Mysuru',desc:'Infosys training · Dec 2025–May 2026',lat:12.2958,lng:76.6394},
+{city:'Pune',desc:'Infosys DC · Capital Group project · May 2026–now',lat:18.5204,lng:73.8567},
+] as const
+// Project lat/lng into the map viewBox (India window)
+const proj=(lat:number,lng:number)=>({x:((lng-68)/(98-68))*560+20,y:((37-lat)/(37-6))*360+20})
+function JourneyMap(){
+const [active,setActive]=useState<number>(4)
+const pts=journey.filter(j=>j.lat!==null).map(j=>proj(j.lat as number,j.lng as number))
+const a=journey[active]; const ap=a.lat!==null?proj(a.lat,a.lng as number):null
+const view=ap?`translate(${300-ap.x*1.9} ${200-ap.y*1.9}) scale(1.9)`:'translate(0 0) scale(1)'
+return <div className="journeymap">
+<div className="mapbox" role="img" aria-label={`Map of journey stops, currently showing ${a.city}`}>
+<svg viewBox="0 0 600 400" className="mapsvg">
+<g className="mapworld" style={{transform:view}}>
+{Array.from({length:13},(_,i)=><line key={'v'+i} x1={20+i*46.6} y1="10" x2={20+i*46.6} y2="390" className="grat"/>)}
+{Array.from({length:9},(_,i)=><line key={'h'+i} x1="10" y1={20+i*45} x2="590" y2={20+i*45} className="grat"/>)}
+<polyline points={pts.map(q=>`${q.x},${q.y}`).join(' ')} className="route"/>
+{journey.map((j,i)=>j.lat===null?null:(()=>{const q=proj(j.lat,j.lng as number);return <g key={j.city} className={`pin${i===active?' pin-on':''}`} onClick={()=>setActive(i)} style={{cursor:'pointer'}}>
+<circle cx={q.x} cy={q.y} r={i===active?13:10}/><text x={q.x} y={q.y+4}>{i+1}</text>
+<text x={q.x+16} y={q.y+4} className="pinlabel">{j.city}</text></g>})())}
+</g></svg>
+<div className="mappop"><strong>{a.city}</strong><span>{a.desc}</span></div>
+</div>
+<div className="journey">
+{journey.map((j,i)=><button key={j.city} type="button" onClick={()=>setActive(i)} aria-pressed={i===active} className={`jstop${i===active?' jstop-on':''}`}>
+<span className="jpin">{i+1}</span><span><h3>{j.city}</h3><p className="mut">{j.desc}</p></span></button>)}
+</div></div>
+}
 
 export default function App(){
 const [theme,setTheme]=useState<'dark'|'light'>(()=>{const t=localStorage.getItem('theme');return t==='light'||t==='paper'?'light':'dark'})
@@ -40,6 +73,8 @@ useEffect(()=>{localStorage.setItem('theme',theme);document.documentElement.styl
 useEffect(()=>{let raf=0;const f=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{const m=document.documentElement.scrollHeight-innerHeight;document.documentElement.style.setProperty('--scroll',(m>0?Math.min(1,Math.max(0,scrollY/m)):0).toFixed(3))})};f();addEventListener('scroll',f,{passive:true});addEventListener('resize',f);return()=>{removeEventListener('scroll',f);removeEventListener('resize',f);cancelAnimationFrame(raf)}},[])
 useEffect(()=>{const f=()=>setTime(new Date().toLocaleTimeString('en-IN',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit'}));f();const i=setInterval(f,1000);return()=>clearInterval(i)},[])
 useEffect(()=>{const h=(e:KeyboardEvent)=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();setPalette(p=>!p)}if(e.key==='Escape'){setPalette(false);setOpen(null)}};addEventListener('keydown',h);return()=>removeEventListener('keydown',h)},[])
+
+useEffect(()=>{const els=document.querySelectorAll('h2.section,.card,.jstop,.hero h1');const io=new IntersectionObserver(es=>{es.forEach(e=>e.target.classList.toggle('inview',e.isIntersecting))},{threshold:.25,rootMargin:'-8% 0px -8% 0px'});els.forEach(el=>io.observe(el));return()=>io.disconnect()},[filter])
 const copy=async()=>{await navigator.clipboard.writeText(EMAIL);setCopied(true);setTimeout(()=>setCopied(false),2000)}
 const shown=useMemo(()=>filter==='All'?repos:repos.filter(r=>r.cat===filter),[filter])
 const go=(id:string)=>{setPalette(false);document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
@@ -92,9 +127,8 @@ return <div className={`app theme-${theme}`}><div className="mesh"/><div classNa
 
 <section className="sectionblock" aria-label="Journey map">
 <h2 className="serif section">The map so far</h2>
-<div className="card journey">
-{[['Indore','DPS Indore · Class X, 2018'],['Chennai','VIT Chennai · B.Tech CSE, 2021–2025'],['Remote','Techbins internship · 2023–2024'],['Mysuru','Infosys training · Dec 2025–May 2026'],['Pune','Infosys DC · Capital Group project · May 2026–now']].map(([c,d],i)=><div key={c} className="jstop"><span className="jpin">{i+1}</span><div><h3>{c}</h3><p className="mut">{d}</p></div></div>)}
-</div></section>
+<JourneyMap/>
+</section>
 <section id="experience" className="sectionblock">
 <h2 className="serif section">Experience & education</h2>
 {timeline.map(t=><div key={t.title} className="card timeline-card">

@@ -94,3 +94,32 @@ a{color:inherit}::selection{background:var(--acc);color:var(--onacc)}
  html{scroll-behavior:auto}
  .mesh{transform:none}
 }
+
+/* Neo-brutalist scrapbook, dark default + light switch */
+.theme-dark{--bg:#111014;--fg:#f5f0e6;--mut:#d8d0c0;--acc:#ffd23f;--onacc:#111;--card:#1b1a20;--line:#f5f0e6;--nav:#17161c;--pink:#ff6b9d;--cyan:#4dd8ff;--green:#7bf1a8}
+.theme-light{--bg:#fff6df;--fg:#14120e;--mut:#3d382e;--acc:#ffd23f;--onacc:#111;--card:#fffdf4;--line:#14120e;--nav:#fff6df;--pink:#ff8fb3;--cyan:#7fe3ff;--green:#9bf5bb}
+body{font-family:"Space Grotesk","Plus Jakarta Sans",system-ui,sans-serif}
+.serif{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:800;letter-spacing:-.03em}
+.mesh{opacity:.35}
+.nav{border:2px solid var(--line);border-radius:14px;box-shadow:5px 5px 0 var(--line)}
+.brand{font-weight:900;text-transform:uppercase}
+.navlinks a{font-weight:700}
+.iconbtn{border:2px solid var(--line);border-radius:10px;font-weight:700;background:var(--cyan);color:#111}
+.btn{border:2px solid var(--line);border-radius:12px;box-shadow:4px 4px 0 var(--line);font-weight:800}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--line)}
+.btn2{background:var(--card);color:var(--fg)}
+.hero h1{text-transform:uppercase}
+.hero h1 em{background:var(--acc);color:#111;padding:0 .12em;font-style:normal;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.eyebrow{display:inline-block;background:var(--pink);color:#111;border:2px solid var(--line);padding:5px 10px;box-shadow:3px 3px 0 var(--line);font-weight:700}
+.card{border:2px solid var(--line);border-radius:16px;box-shadow:6px 6px 0 var(--line)}
+.card:nth-child(3n+1){transform:rotate(-.4deg)}
+.card:nth-child(3n+2){transform:rotate(.35deg)}
+@media(hover:hover){.card:hover{transform:rotate(0) translate(-2px,-2px);box-shadow:9px 9px 0 var(--line);border-color:var(--line)}}
+.pill{border:2px solid var(--line);border-radius:999px;background:var(--green);color:#111;font-weight:600}
+.pill:nth-child(odd){background:var(--cyan)}
+h2.section{display:inline-block;background:var(--acc);color:#111;border:2px solid var(--line);padding:6px 16px;box-shadow:5px 5px 0 var(--line);text-transform:uppercase}
+.timeline-card{border-left:8px solid var(--pink)}
+.contact{background:var(--pink);color:#111}
+.contact .mut{color:#222}
+.drawer,.palette{border-left:3px solid var(--line)}
+::selection{background:var(--pink);color:#111}

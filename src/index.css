@@ -130,3 +130,17 @@ h2.section{display:inline-block;background:var(--acc);color:#111;border:2px soli
 .jpin{flex:none;width:36px;height:36px;border-radius:50%;background:var(--pink);color:#111;border:2px solid var(--line);display:grid;place-items:center;font-weight:900;box-shadow:3px 3px 0 var(--line)}
 .jstop h3{margin:2px 0}
 .jstop p{margin:0}
+
+/* Toned down */
+.theme-dark{--acc:#e8b07d;--pink:#2a2520;--cyan:#23201c;--green:#26221d;--card:#1a191d;--line:#8f8678}
+.theme-light{--acc:#e8b07d;--pink:#f3ead9;--cyan:#efe6d2;--green:#f1e8d5;--card:#fffaf0;--line:#6b5d4a}
+.card:nth-child(3n+1),.card:nth-child(3n+2){transform:none}
+.card,.nav,.btn,h2.section,.eyebrow{box-shadow:3px 3px 0 var(--line)}
+.hero h1 em{background:transparent;color:var(--acc);padding:0}
+.eyebrow{background:transparent;color:var(--acc)}
+.pill,.pill:nth-child(odd){background:transparent;color:var(--fg)}
+.iconbtn{background:transparent;color:var(--fg)}
+.contact{background:var(--card);color:var(--fg)}
+.contact .mut{color:var(--mut)}
+.jpin{background:var(--acc)}
+.timeline-card{border-left:3px solid var(--acc)}

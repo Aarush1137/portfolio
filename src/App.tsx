@@ -27,7 +27,7 @@ const timeline=[
 ]
 const skills:[string,string[]][]=[
 ['Data Engineering',['Python','SQL / PL-SQL','Apache Airflow','PySpark','Hadoop · HDFS · YARN · Hive','Athena','Autosys','Grafana','Power BI']],
-['Software & Mobile',['Kotlin','Jetpack Compose','MVVM · Clean Architecture','Hilt · Room · WorkManager','Wear OS','Java (basics)','Next.js · React · TypeScript','Tailwind CSS']],
+['Software & Mobile',['Kotlin','Jetpack Compose','MVVM · Clean Architecture','Hilt · Room · WorkManager','Wear OS','Java','HTML/CSS/JS · React · Node (basic, AI-assisted)']],
 ['AI & LLM Engineering',['Claude API','Gemini API','OpenAI API','Vercel AI SDK','Prompt & workflow design','AI coding agents','GitHub Copilot']],
 ['Cloud, Infra & Tooling',['Firebase','Vercel','GitHub Actions CI/CD','Razorpay','ServiceNow','Microsoft Graph API','Power Automate','MySQL · MongoDB','Linux · Git','Vitest · Playwright']],
 ]
@@ -108,7 +108,7 @@ return <div className={`app theme-${theme}`}><div className="mesh"/><div classNa
 <div className="card"><p className="mono mut">CURRENT ROLE</p><h3>System Engineer, Infosys</h3><p className="mut">EDO Data Engineer for client Capital Group (CGC). Airflow · SQL · Python · Athena · Grafana · ServiceNow.</p></div>
 <div className="card"><p className="mono mut">FOUNDER & BUILDER</p><h3>LoopForge</h3><p className="mut">AI workflow compiler — natural language to structured workflow in 7 stages.</p><a className="acc" href="https://loopforge-app.vercel.app" target="_blank" rel="noreferrer">loopforge-app.vercel.app ↗</a></div>
 <div className="card"><Award className="acc"/><h3>Claude Certified Developer</h3><p className="mut">Foundations — Anthropic, Nov 2026.</p></div>
-<div className="card"><MapPin className="acc"/><h3>Pune, Maharashtra</h3><p className="mut mono" style={{fontSize:22}}>{time} IST</p><p className="mut">51 public GitHub repos · Kotlin, TypeScript, Python, JavaScript.</p></div>
+<div className="card"><MapPin className="acc"/><h3>Pune, Maharashtra</h3><p className="mut mono" style={{fontSize:22}}>{time} IST</p><p className="mut">51 public GitHub repos · Python, SQL, Java, Kotlin.</p></div>
 <div className="card"><p className="mono mut">IMPACT · INFOSYS / CLIENT CAPITAL GROUP (CGC)</p><h3 className="serif" style={{fontSize:36,margin:6}}>90 → 2 min</h3><p className="mut">Shift handover automation. Roster maker ensuring 100% coverage for a 24×7 project — 15 teams (~250 people). Email automation replacing ~500 manual emails a week on SLA breaches.</p></div>
 <div className="card"><p className="mono mut">EDUCATION</p><h3>VIT Chennai</h3><p className="mut">B.Tech CSE (Cyber Physical Systems), 2025 · CGPA 8.56</p></div>
 </section>

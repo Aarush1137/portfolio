@@ -93,7 +93,7 @@ return <div className={`app theme-${theme}`}><div className="mesh"/><div classNa
 <section className="sectionblock" aria-label="Journey map">
 <h2 className="serif section">The map so far</h2>
 <div className="card journey">
-{[['Indore','DPS Indore · Class X, 2018'],['Chennai','VIT Chennai · B.Tech CSE, 2021–2025'],['Udaipur','Techbins internship · 2023–2024'],['Mysuru','Infosys training · Dec 2025–May 2026'],['Pune','Infosys DC · Capital Group project · May 2026–now']].map(([c,d],i)=><div key={c} className="jstop"><span className="jpin">{i+1}</span><div><h3>{c}</h3><p className="mut">{d}</p></div></div>)}
+{[['Indore','DPS Indore · Class X, 2018'],['Chennai','VIT Chennai · B.Tech CSE, 2021–2025'],['Remote','Techbins internship · 2023–2024'],['Mysuru','Infosys training · Dec 2025–May 2026'],['Pune','Infosys DC · Capital Group project · May 2026–now']].map(([c,d],i)=><div key={c} className="jstop"><span className="jpin">{i+1}</span><div><h3>{c}</h3><p className="mut">{d}</p></div></div>)}
 </div></section>
 <section id="experience" className="sectionblock">
 <h2 className="serif section">Experience & education</h2>

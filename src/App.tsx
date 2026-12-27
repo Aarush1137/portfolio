@@ -19,7 +19,7 @@ const timeline=[
 {when:'Dec 2025 — May 2026',title:'System Engineer Trainee · Infosys, Mysuru',points:['Enterprise training in Mysuru — PySpark ETL pipelines on Hadoop (HDFS, YARN, Hive), RDD and DataFrame processing, Big Data foundations.']},
 {when:'Oct 2023 — Aug 2024',title:'Software Engineer Intern · Techbins Solutions',points:['Redesigned a third-party API data pipeline: data processing time −25%.','Caching + network refactor across 5 Android apps: API latency −30%, app performance +20%.']},
 {when:'Aug — Nov 2023',title:'Android & MERN Developer Intern · Smart Internz / Ethnus',points:['Real-time Android news app (Kotlin, Jetpack Compose): responsiveness +40%.','PressPulse MERN platform: JWT auth, role-based access, WebSocket notifications.']},
-{when:'Graduated June 2025',title:'B.Tech CSE (Cyber Physical Systems) · VIT Chennai',points:['CGPA 8.56 / 10. Class XII Rashtriya Vidya Mandir, Bhopal (2021) · Class X Delhi Public School, Indore (2018).']},
+{when:'Graduated June 2025',title:'B.Tech CSE (Cyber Physical Systems) · VIT Chennai',points:['CGPA 8.56 / 10. Class XII, Rashtriya Vidya Mandir (2021) · Class X Delhi Public School, Indore (2018).']},
 {when:'Certifications',title:'Claude Certified Developer — Foundations (Anthropic, Nov 2026)',points:['GitHub Copilot Masterclass (Udemy, Nov 2026) · Big Data and Hadoop + PySpark and Spark (Infosys Lex Springboard, 2025) · Android Application Development (2023) · MERN Full Stack (Ethnus, 2023) · Network Defence (Cisco, 2023).']},
 ]
 const skills:[string,string[]][]=[
@@ -93,7 +93,7 @@ return <div className={`app theme-${theme}`}><div className="mesh"/><div classNa
 <section className="sectionblock" aria-label="Journey map">
 <h2 className="serif section">The map so far</h2>
 <div className="card journey">
-{[['Indore','DPS Indore · Class X, 2018'],['Bhopal','Rashtriya Vidya Mandir · Class XII, 2021'],['Chennai','VIT Chennai · B.Tech CSE, 2021–2025'],['Udaipur','Techbins internship · 2023–2024'],['Mysuru','Infosys training · Dec 2025–May 2026'],['Pune','Infosys DC · Capital Group project · May 2026–now']].map(([c,d],i)=><div key={c} className="jstop"><span className="jpin">{i+1}</span><div><h3>{c}</h3><p className="mut">{d}</p></div></div>)}
+{[['Indore','DPS Indore · Class X, 2018'],['Chennai','VIT Chennai · B.Tech CSE, 2021–2025'],['Udaipur','Techbins internship · 2023–2024'],['Mysuru','Infosys training · Dec 2025–May 2026'],['Pune','Infosys DC · Capital Group project · May 2026–now']].map(([c,d],i)=><div key={c} className="jstop"><span className="jpin">{i+1}</span><div><h3>{c}</h3><p className="mut">{d}</p></div></div>)}
 </div></section>
 <section id="experience" className="sectionblock">
 <h2 className="serif section">Experience & education</h2>

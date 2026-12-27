@@ -123,3 +123,10 @@ h2.section{display:inline-block;background:var(--acc);color:#111;border:2px soli
 .contact .mut{color:#222}
 .drawer,.palette{border-left:3px solid var(--line)}
 ::selection{background:var(--pink);color:#111}
+
+.journey{display:grid;gap:0}
+.jstop{display:flex;gap:16px;align-items:flex-start;padding:14px 4px;border-bottom:2px dashed var(--line)}
+.jstop:last-child{border-bottom:0}
+.jpin{flex:none;width:36px;height:36px;border-radius:50%;background:var(--pink);color:#111;border:2px solid var(--line);display:grid;place-items:center;font-weight:900;box-shadow:3px 3px 0 var(--line)}
+.jstop h3{margin:2px 0}
+.jstop p{margin:0}

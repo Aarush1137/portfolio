@@ -6,6 +6,9 @@ import {Code2,Briefcase,Mail,Download,Search,X,ArrowUpRight,MapPin,Award,Copy,Ch
 const EMAIL='aarushjain890@gmail.com'
 type Repo={name:string,lang:string,desc:string,cat:string,url:string,live?:string,stars?:number}
 const repos:Repo[]=[
+{name:'dupefinder',lang:'Rust',cat:'Rust',desc:'Fast duplicate file finder — three-stage hashing, parallel rayon, CLI + TUI, report-only so nothing is ever deleted.',url:'https://github.com/Aarush1137/dupefinder',live:'https://aarush1137.github.io/dupefinder/'},
+{name:'loglens',lang:'Rust',cat:'Rust',desc:'Gigabyte log analyzer — streaming + parallel analysis, error rates, top messages/IPs/status codes, CLI + TUI.',url:'https://github.com/Aarush1137/loglens',live:'https://aarush1137.github.io/loglens/'},
+{name:'pixsqueeze',lang:'Rust',cat:'Rust',desc:'Parallel batch image compressor — JPEG/PNG/WebP resize and re-encode, originals never overwritten, savings report.',url:'https://github.com/Aarush1137/pixsqueeze',live:'https://aarush1137.github.io/pixsqueeze/'},
 {name:'UnSmoke',lang:'Kotlin',cat:'Android',desc:'Quit-smoking companion — Jetpack Compose, Wear OS, MVVM, Hilt, Room, Firebase, Gemini CBT coach, GitHub Actions releases v3.2.1.',url:'https://github.com/Aarush1137/UnSmoke'},
 {name:'WearID',lang:'TypeScript',cat:'Web',desc:'Clothing identity and fitting platform — Next.js 14, Firebase phone auth, Supabase OTP, PWA, AES-256-GCM encryption for body measurements, 28-brand catalogue.',url:'https://github.com/Aarush1137/WearID',live:'https://wear-id.vercel.app'},
 {name:'Scale100x',lang:'TypeScript',cat:'Web',desc:'Franchise platform prototype — React 19, sales CRM, ROI engine, onboarding wizard, GitHub Actions to GitHub Pages.',url:'https://github.com/Aarush1137/Scale100x',live:'https://aarush1137.github.io/Scale100x/'},
@@ -122,7 +125,7 @@ return <div className={`app theme-${theme}`}><div className="mesh"/><div classNa
 <p className="acc" style={{marginTop:14}}>Open case study →</p></article>)}
 </div>
 <h3 className="serif" style={{fontSize:32,marginTop:44}}>Selected projects</h3>
-<div style={{marginBottom:14}}>{['All','Web','Android'].map(c=><button key={c} onClick={()=>setFilter(c)} className="pill" aria-pressed={filter===c}>{c}</button>)}</div>
+<div style={{marginBottom:14}}>{['All','Rust','Web','Android'].map(c=><button key={c} onClick={()=>setFilter(c)} className="pill" aria-pressed={filter===c}>{c}</button>)}</div>
 <div className="grid">
 {shown.map(r=><article key={r.name} className="card"><p className="mono mut">{r.lang} · {r.cat}{r.stars?` · ★ ${r.stars}`:''}</p><h4 style={{margin:'6px 0'}}>{r.name}</h4><p className="mut" style={{fontSize:14,lineHeight:1.55}}>{r.desc}</p>
 <a className="acc" href={r.url} target="_blank" rel="noreferrer">Repo ↗</a>{r.live&&<> · <a className="acc" href={r.live} target="_blank" rel="noreferrer">Live ↗</a></>}</article>)}
